@@ -42,4 +42,5 @@ Run browser UI tests: `./gradlew :client:app:webApp:wasmJsBrowserTest`
 - launch ktlint, detekt and lint checks: `./gradlew ktlintCheck detekt lint`
 
 ### Screenshot Testing
-Record a screenshot: `./gradlew recordRoborazzi`
+Record a screenshot: `./gradlew recordRoborazzi`  
+Verify a screenshot: `./gradlew verifyRoborazzi`
