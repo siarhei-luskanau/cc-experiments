@@ -1,6 +1,8 @@
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+
 plugins {
     id("composeMultiplatformConvention")
-    alias(libs.plugins.roborazzi)
+    id("roborazziConvention")
 }
 
 kotlin {
@@ -18,22 +20,8 @@ kotlin {
             implementation(projects.client.ui.uiSplash)
             implementation(libs.androidx.datastore.core.okio)
         }
-
-        jvmTest.dependencies {
-            implementation(libs.roborazzi.compose.desktop)
-        }
-
-        androidHostTest.dependencies {
-            implementation(libs.robolectric)
-            implementation(libs.roborazzi)
-            implementation(libs.roborazzi.compose)
-        }
-
-        iosTest.dependencies {
-            implementation(libs.roborazzi.compose.ios)
-        }
     }
 }
 
-// Directory for reference images
-roborazzi.outputDir.set(file("src/screenshots"))
+@OptIn(ExperimentalRoborazziApi::class)
+roborazzi.generateComposePreviewRobolectricTests.enable = false

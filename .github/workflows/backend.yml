@@ -5,6 +5,7 @@ env:
   JAVA_DISTRIBUTION: 'temurin'
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -181,3 +182,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - run: ./gradlew ${{ matrix.variants.gradle_tasks }} -DIS_DATA_STUB_ENABLED=true --stacktrace
+
+      - name: Get module name
+        if: always()
+        id: get_module
+        run: echo "moduleName=$(echo ${{ matrix.variants.module_path }} | tr ':' '_')" >> $GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: roborazzi-diff-${{ steps.get_module.outputs.moduleName }}-${{ matrix.variants.runner }}
+          path: |
+            **/build/outputs/roborazzi/
+          retention-days: 7
